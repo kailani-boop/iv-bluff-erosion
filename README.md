@@ -34,8 +34,10 @@ Render `reports/iv_bluffs-post.qmd` from the root of the repository.
 Kailani Latimer, MEDS student, Bren School of Environmental Science & Management, UC Santa Barbara
 
 ## References and Acknowledgements
-- U.S. Geological Survey. (2017). CoSMoS v3.0 Phase 2 Southern California Bight: Coastal cliff retreat projections [Data set]. ScienceBase. https://www.sciencebase.gov/catalog/item/57f4234de4b0bc0bec033f90
-- Limber, P. W., Barnard, P. L., Vitousek, S., & Erikson, L. H. (2018). A model ensemble for projecting multidecadal coastal cliff retreat during the 21st century. Journal of Geophysical Research: Earth Surface, 123(7), 1566–1589. https://doi.org/10.1029/2017JF004401
-- Isla Vista Community Services District. (n.d.). Cliff erosion in Isla Vista. https://islavistacsd.ca.gov/cliff-erosion-in-isla-vista
+- Hapke, C. J., & Reid, D. (2007). *National assessment of shoreline change, part 4: Historical coastal cliff retreat along the California coast* (Open-File Report 2007-1133). U.S. Geological Survey. <http://pubs.usgs.gov/of/2007/1133/>
+- Isla Vista Community Services District. (n.d.). *Cliff erosion in Isla Vista*. <https://islavistacsd.ca.gov/cliff-erosion-in-isla-vista>
+- Limber, P. W., & Barnard, P. L. (2017). *CoSMoS Southern California v3.0 Phase 2 projections of coastal cliff retreat due to 21st century sea-level rise* [Data set]. U.S. Geological Survey. <https://doi.org/10.5066/F7T151Q4>
+- Limber, P. W., Barnard, P. L., Vitousek, S., & Erikson, L. H. (2018). A model ensemble for projecting multidecadal coastal cliff retreat during the 21st century. *Journal of Geophysical Research: Earth Surface*, 123(7), 1566–1589. <https://doi.org/10.1029/2017JF004401>
+- Pawka, S. S. (1983). Island shadows in wave directional spectra. *Journal of Geophysical Research: Oceans*, 88(C4), 2579–2591.
 
 Thank you to Max Czapanskiy and the EDS 222 teaching team for feedback on this project.

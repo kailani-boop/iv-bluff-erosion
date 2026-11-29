@@ -44,11 +44,10 @@ I cropped the data to the coastline between Ellwood and Goleta Beach, which give
 
 ```{r}
 #| label: load-data
-dir.create("output/cliff_kml", recursive = TRUE, showWarnings = FALSE)
-unzip(kmz_path, exdir = "output/cliff_kml")
 
-# Unzip the KMZ (raw data stay untouched in data/; extracted files go to output/)
+# Extract the KML from the KMZ (raw data stay untouched in data/; extracted files go to output/)
 kmz_path <- "data/CoSMoS_v3_Phase2_coastal_cliff_retreat_projections_KMZ/Southern California Cliff Retreat Projections (Do Not Hold the Line).kmz"
+dir.create("output/cliff_kml", recursive = TRUE, showWarnings = FALSE)
 unzip(kmz_path, exdir = "output/cliff_kml")
 
 kml_path <- list.files(

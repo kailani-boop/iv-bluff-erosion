@@ -7,8 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Kailani Latimer">
+<meta name="dcterms.date" content="2026-11-29">
 
-<title>Bluff Retreat from Ellwood to Goleta Beach</title>
+<title>Bluff Retreat from Ellwood to Goleta Beach: Does Development Matter?</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -41,19 +77,81 @@ ul.task-list li input[type="checkbox"] {
 <script src="iv_bluffs_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="iv_bluffs_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="iv_bluffs_files/libs/bootstrap/bootstrap-9dd7721550c253e6efb7c8fb0926b766.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="iv_bluffs_files/libs/quarto-diagram/mermaid.min.js"></script>
+<script src="iv_bluffs_files/libs/quarto-diagram/mermaid-init.js"></script>
+<link href="iv_bluffs_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="fullcontent quarto-light">
+<body class="quarto-light">
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
-
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#the-cosmos-cliff-retreat-dataset" id="toc-the-cosmos-cliff-retreat-dataset" class="nav-link" data-scroll-target="#the-cosmos-cliff-retreat-dataset">The CoSMoS cliff retreat dataset</a></li>
+  <li><a href="#development-zones" id="toc-development-zones" class="nav-link" data-scroll-target="#development-zones">Development zones</a></li>
+  <li><a href="#wave-exposure" id="toc-wave-exposure" class="nav-link" data-scroll-target="#wave-exposure">Wave exposure</a></li>
+  <li><a href="#historical-retreat-rates" id="toc-historical-retreat-rates" class="nav-link" data-scroll-target="#historical-retreat-rates">Historical retreat rates</a></li>
+  </ul></li>
+  <li><a href="#causal-relationships" id="toc-causal-relationships" class="nav-link" data-scroll-target="#causal-relationships">Causal relationships</a></li>
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical model</a>
+  <ul class="collapse">
+  <li><a href="#choosing-a-model" id="toc-choosing-a-model" class="nav-link" data-scroll-target="#choosing-a-model">Choosing a model</a></li>
+  <li><a href="#model-notation" id="toc-model-notation" class="nav-link" data-scroll-target="#model-notation">Model notation</a></li>
+  <li><a href="#hypotheses" id="toc-hypotheses" class="nav-link" data-scroll-target="#hypotheses">Hypotheses</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a>
+  <ul class="collapse">
+  <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#questions-for-feedback" id="toc-questions-for-feedback" class="nav-link" data-scroll-target="#questions-for-feedback">Questions for feedback</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+</div>
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Bluff Retreat from Ellwood to Goleta Beach</h1>
+<h1 class="title">Bluff Retreat from Ellwood to Goleta Beach: Does Development Matter?</h1>
 </div>
 
 
@@ -67,6 +165,12 @@ ul.task-list li input[type="checkbox"] {
           </div>
   </div>
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 29, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -76,7 +180,456 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Anyone who has lived on Del Playa Drive knows the view comes with a catch: the bluffs that Isla Vista is built on are slowly falling into the ocean. Coastal bluff erosion is a growing hazard along the Southern California coast, and the stretch from Ellwood to Goleta Beach is especially important to the UCSB community. Isla Vista is one of the most densely populated communities in the region (and the nation), and many of its bluff-top homes are rentals occupied by UCSB students. The Isla Vista Community Services District describes ongoing cliff erosion and its risks to bluff-top properties and the people living in them (Isla Vista Community Services District, n.d.).</p>
+<p>Not all of this coastline is the same, though. Isla Vista’s bluffs are lined with houses and apartments, while bluffs at Ellwood and Coal Oil Point are mostly undeveloped open space, and the UCSB campus falls somewhere in between. Development can change how bluffs erode: runoff and irrigation from buildings can weaken bluffs from the top, while seawalls and other armoring can slow erosion at the base. Research on Southern California cliffs has shown that retreat rates vary a lot from place to place and are expected to increase with sea-level rise (Limber et al., 2018). What’s less clear is whether development is linked to faster or slower retreat along the coastline that UCSB students know best.</p>
+<p>In this post, I ask:</p>
+<blockquote class="blockquote">
+<p><strong>Do historical bluff retreat rates differ between developed and undeveloped stretches of coastline from Ellwood to Goleta Beach, after accounting for wave exposure?</strong></p>
+</blockquote>
+<p>The answer matters to the students and residents who live on the bluffs, the landlords and property owners who decide whether to armor, repair, or abandon bluff-top buildings, UCSB, and Santa Barbara County, which regulates coastal development.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(geosphere)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">theme_set</span>(<span class="fu">theme_bw</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<section id="the-cosmos-cliff-retreat-dataset" class="level3">
+<h3 class="anchored" data-anchor-id="the-cosmos-cliff-retreat-dataset">The CoSMoS cliff retreat dataset</h3>
+<p>I use coastal cliff data from the U.S. Geological Survey’s Coastal Storm Modeling System (CoSMoS) for Southern California (Limber &amp; Barnard, 2017). The data are organized by <strong>transect</strong>: cross-shore lines spaced 100 m apart along the coast, each anchored to the 2010 cliff edge. Each transect has a <strong>historical cliff retreat rate</strong> (m/year) and its uncertainty. These rates come from the USGS National Assessment of Shoreline Change, which measured long-term cliff retreat over roughly 70 years by comparing historical and modern cliff-edge positions (Hapke &amp; Reid, 2007).</p>
+<p>The dataset also includes projected retreat rates under nine sea-level-rise scenarios. However, those projections come from models that use sea-level rise as an input and were calibrated to the historical rates, so using them to test the effect of sea-level rise would be circular. Instead, I use only the measured historical rates as my response variable.</p>
+<p>I cropped the data to the coastline between Ellwood and Goleta Beach, which gives <strong>69</strong> transects.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract the KML from the KMZ (raw data stay untouched in data/; extracted files go to output/)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>kmz_path <span class="ot">&lt;-</span> <span class="st">"data/CoSMoS_v3_Phase2_coastal_cliff_retreat_projections_KMZ/Southern California Cliff Retreat Projections (Do Not Hold the Line).kmz"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"output/cliff_kml"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">unzip</span>(kmz_path, <span class="at">exdir =</span> <span class="st">"output/cliff_kml"</span>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>kml_path <span class="ot">&lt;-</span> <span class="fu">list.files</span>(</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"output/cliff_kml"</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">pattern =</span> <span class="st">"</span><span class="sc">\\</span><span class="st">.kml$"</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">full.names =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">recursive =</span> <span class="cn">TRUE</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)[<span class="dv">1</span>]</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop to Ellwood–Goleta Beach and keep the columns I need</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>bluffs <span class="ot">&lt;-</span> <span class="fu">st_read</span>(kml_path, <span class="at">layer =</span> <span class="st">"2010 cliff edge baseline"</span>, <span class="at">quiet =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_crop</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">119.91</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">119.828</span>, <span class="at">ymin =</span> <span class="fl">34.39</span>, <span class="at">ymax =</span> <span class="fl">34.43</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">transect =</span> Transect_I,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">historical =</span> Historical,</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">uncertainty =</span> Uncertaint,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    geometry</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(bluffs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 69</code></pre>
+</div>
+</div>
+</section>
+<section id="development-zones" class="level3">
+<h3 class="anchored" data-anchor-id="development-zones">Development zones</h3>
+<p>To compare developed and undeveloped coastline, I split the transects into three zones by longitude: <strong>Ellwood–Devereux</strong> (mostly undeveloped open space, including Ellwood Mesa and Coal Oil Point Reserve), <strong>Isla Vista</strong> (dense residential development along Del Playa Drive), and <strong>UCSB–Goleta Beach</strong> (the university campus and Goleta Beach Park).</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>coords <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_centroid</span>(bluffs))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>bluffs <span class="ot">&lt;-</span> bluffs <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">lon =</span> coords[, <span class="dv">1</span>],</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">lat =</span> coords[, <span class="dv">2</span>],</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">zone =</span> <span class="fu">case_when</span>(</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>      lon <span class="sc">&lt;</span> <span class="sc">-</span><span class="fl">119.871</span> <span class="sc">~</span> <span class="st">"Ellwood–Devereux"</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>      lon <span class="sc">&lt;</span> <span class="sc">-</span><span class="fl">119.857</span> <span class="sc">~</span> <span class="st">"Isla Vista"</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"UCSB–Goleta Beach"</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">zone =</span> <span class="fu">factor</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>      zone,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ellwood–Devereux"</span>, <span class="st">"Isla Vista"</span>, <span class="st">"UCSB–Goleta Beach"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="fu">count</span>(<span class="fu">st_drop_geometry</span>(bluffs), zone)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>               zone  n
+1  Ellwood–Devereux 35
+2        Isla Vista 13
+3 UCSB–Goleta Beach 21</code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bluffs) <span class="sc">+</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_sf</span>(<span class="fu">aes</span>(<span class="at">color =</span> zone), <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">color =</span> <span class="st">"Zone"</span>) <span class="sc">+</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>) <span class="sc">+</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Coastal bluff transects from Ellwood to Goleta Beach"</span>,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Zone"</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-map" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="iv_bluffs_files/figure-html/fig-map-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Coastal transects from Ellwood to Goleta Beach, colored by zone.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The “missing” points are where there are no bluffs. In this case, it’s where there’s sandy beach, dunes, or a lagoon mouth.</p>
+</section>
+<section id="wave-exposure" class="level3">
+<h3 class="anchored" data-anchor-id="wave-exposure">Wave exposure</h3>
+<p>Waves are the main driver of erosion at the base of a sea cliff, and how much wave energy a bluff receives depends partly on which direction it faces. In Southern California, offshore islands block deep-ocean swell from certain directions, leaving only a few “windows” of exposure at any given stretch of coast (Pawka, 1983). From years of surfing this coastline, I know it picks up west, northwest, and north swells in winter, and large south swells can reach it in summer. As a rough proxy for differences in wave exposure, I calculate the direction each stretch of bluff faces (in degrees from north) using the bearing between neighboring transects. I include orientation as a control variable, not as a predictor of interest, so I don’t assume in advance which direction erodes faster.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>bluffs_df <span class="ot">&lt;-</span> bluffs <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_drop_geometry</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">parse_number</span>(<span class="fu">as.character</span>(transect))) <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">shore_bearing =</span> <span class="fu">bearing</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(<span class="fu">lag</span>(lon), <span class="fu">lag</span>(lat)),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(<span class="fu">lead</span>(lon), <span class="fu">lead</span>(lat))</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">facing =</span> (shore_bearing <span class="sc">-</span> <span class="dv">90</span>) <span class="sc">%%</span> <span class="dv">360</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fill</span>(facing, <span class="at">.direction =</span> <span class="st">"downup"</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Sanity check: Isla Vista bluffs should face roughly south (~180°)</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>bluffs_df <span class="sc">|&gt;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(zone) <span class="sc">|&gt;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_facing =</span> <span class="fu">mean</span>(facing),</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_facing =</span> <span class="fu">min</span>(facing),</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_facing =</span> <span class="fu">max</span>(facing)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 3 × 4
+  zone              mean_facing min_facing max_facing
+  &lt;fct&gt;                   &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
+1 Ellwood–Devereux         202.      139.        236.
+2 Isla Vista               182.      175.        185.
+3 UCSB–Goleta Beach        159.       97.2       206.</code></pre>
+</div>
+</div>
+</section>
+<section id="historical-retreat-rates" class="level3">
+<h3 class="anchored" data-anchor-id="historical-retreat-rates">Historical retreat rates</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(bluffs_df, <span class="fu">aes</span>(<span class="at">x =</span> zone, <span class="at">y =</span> historical)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">fill =</span> <span class="st">"gray90"</span>) <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Historical retreat rate (m/year)"</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Historical bluff retreat rates by zone"</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-retreat-zone" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-retreat-zone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="iv_bluffs_files/figure-html/fig-retreat-zone-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-retreat-zone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Historical bluff retreat rates by zone. Each point is one transect; boxes show the median and interquartile range.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Historical retreat rates differ noticeably by zone. Bluffs in the mostly undeveloped Ellwood–Devereux zone retreat the slowest, mostly between about 0.03 and 0.11 m/year, while Isla Vista bluffs retreat about 0.2 m/year on average. Surprisingly, the UCSB–Goleta Beach zone has the highest median rate and the two fastest-retreating transects (over 0.4 m/year), even though it is less densely developed than Isla Vista. Many transects share identical values (for example, the stacks of points near 0.034, 0.108, and 0.222 m/year), because the historical rates were assigned from a coarser regional assessment rather than measured at each transect individually.</p>
+</section>
+</section>
+<section id="causal-relationships" class="level2">
+<h2 class="anchored" data-anchor-id="causal-relationships">Causal relationships</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div id="fig-dag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div>
+<pre class="mermaid mermaid-js" data-label="fig-dag">flowchart LR
+  G["Geology &amp; bluff height"] --&gt; D[Development]
+  G --&gt; R[Bluff retreat rate]
+  D --&gt; RO["Runoff &amp; irrigation"]
+  RO --&gt; R
+  D --&gt; A[Coastal armoring]
+  A --&gt; R
+  O["Orientation / wave exposure"] --&gt; R
+</pre>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Hypothesized causal relationships between bluff-top development and bluff retreat rate.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Development → runoff &amp; irrigation → retreat:</strong> Buildings, roofs, and landscaping add water to the top of the bluff, which weakens it and can cause collapses.</li>
+<li><strong>Development → armoring → retreat:</strong> Property owners build seawalls and riprap to protect buildings, which slows erosion at the base of the bluff.</li>
+<li><strong>Geology &amp; bluff height → development:</strong> People are more likely to build where the land is flat, high, and appears stable.</li>
+<li><strong>Geology &amp; bluff height → retreat:</strong> Weaker or more fractured rock erodes faster, and bluff height affects how much material fails at once.</li>
+<li><strong>Orientation / wave exposure → retreat:</strong> Bluffs facing open swell windows receive more wave energy at their base.</li>
+</ul>
+<p>Geology and bluff height are <strong>confounders</strong>: they affect both where development happened and how fast bluffs retreat. Runoff and armoring are <strong>mediators</strong>: they are the pathways through which development affects retreat.</p>
+<p>My data include bluff retreat rate, development (approximated by zone), and orientation (calculated from transect locations). Geology, bluff height, runoff, and armoring are not in my data. Because geology and bluff height are unmeasured confounders, the difference between zones may partly reflect differences in rock type or bluff height rather than development itself. I intentionally leave armoring out of the model even though CoSMoS includes an armoring layer: it is a mediator, so controlling for it would remove part of the effect of development I’m trying to measure.</p>
+</section>
+<section id="statistical-model" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-model">Statistical model</h2>
+<section id="choosing-a-model" class="level3">
+<h3 class="anchored" data-anchor-id="choosing-a-model">Choosing a model</h3>
+<p>My response, historical retreat rate (m/year), is continuous and strictly positive, and <a href="#fig-retreat-zone" class="quarto-xref">Figure&nbsp;2</a> shows that it is right-skewed with spread that increases with the mean: the Ellwood–Devereux zone has low rates that are tightly clustered, while the faster-retreating zones are much more spread out. A standard linear regression assumes normally distributed errors with constant variance and could predict negative retreat rates, so it is a poor fit for these data. Instead, I use a <strong>gamma generalized linear model (GLM) with a log link</strong>. The gamma distribution only takes positive values and its variance increases with its mean, matching both features of my data. The log link keeps predicted rates positive and means the coefficients describe <em>multiplicative</em> differences, so exponentiated coefficients can be read as “times faster” or “times slower.”</p>
+</section>
+<section id="model-notation" class="level3">
+<h3 class="anchored" data-anchor-id="model-notation">Model notation</h3>
+<p><span class="math display">\[
+\begin{aligned}
+\text{retreat}_i &amp;\sim \text{Gamma}(\mu_i, \phi) \\
+\log(\mu_i) &amp;= \beta_0 + \beta_1 \, \text{IV}_i + \beta_2 \, \text{UCSB}_i + \beta_3 \, \text{facing}_i
+\end{aligned}
+\]</span> where <span class="math inline">\(\text{retreat}_i\)</span> is the historical retreat rate at transect <span class="math inline">\(i\)</span>, <span class="math inline">\(\mu_i\)</span> is its expected value, <span class="math inline">\(\phi\)</span> is the gamma shape parameter, <span class="math inline">\(\text{IV}_i\)</span> and <span class="math inline">\(\text{UCSB}_i\)</span> are dummy variables for the Isla Vista and UCSB–Goleta Beach zones (Ellwood–Devereux is the reference), and <span class="math inline">\(\text{facing}_i\)</span> is the bluff’s orientation in tens of degrees away from due south (180°). Centering orientation at south means <span class="math inline">\(\beta_0\)</span> is the expected log retreat rate for a south-facing bluff in Ellwood–Devereux.</p>
+</section>
+<section id="hypotheses" class="level3">
+<h3 class="anchored" data-anchor-id="hypotheses">Hypotheses</h3>
+<p>My scientific hypothesis is that bluffs in front of dense development retreat at a different rate than undeveloped bluffs, because runoff, irrigation, and armoring change how bluffs erode. <a href="#fig-retreat-zone" class="quarto-xref">Figure&nbsp;2</a> suggests Isla Vista bluffs retreat faster than Ellwood–Devereux bluffs, but this could reflect differences in orientation, so I test it while controlling for orientation:</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span>: <span class="math inline">\(\beta_1 = 0\)</span>. After accounting for orientation, Isla Vista bluffs retreat at the same rate as undeveloped Ellwood–Devereux bluffs.</li>
+<li><span class="math inline">\(H_A\)</span>: <span class="math inline">\(\beta_1 \neq 0\)</span>. After accounting for orientation, Isla Vista bluffs retreat at a different rate than Ellwood–Devereux bluffs.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bluffs_df <span class="ot">&lt;-</span> bluffs_df <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">facing_10 =</span> (facing <span class="sc">-</span> <span class="dv">180</span>) <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>retreat_glm <span class="ot">&lt;-</span> <span class="fu">glm</span>(</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  historical <span class="sc">~</span> zone <span class="sc">+</span> facing_10,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">family =</span> <span class="fu">Gamma</span>(<span class="at">link =</span> <span class="st">"log"</span>),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> bluffs_df</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(retreat_glm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+glm(formula = historical ~ zone + facing_10, family = Gamma(link = "log"), 
+    data = bluffs_df)
 
+Coefficients:
+                      Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)           -2.69541    0.09139 -29.494  &lt; 2e-16 ***
+zoneIsla Vista         1.06452    0.16042   6.636 7.60e-09 ***
+zoneUCSB–Goleta Beach  1.18827    0.15629   7.603 1.48e-10 ***
+facing_10             -0.00427    0.01972  -0.217    0.829    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+(Dispersion parameter for Gamma family taken to be 0.2293278)
+
+    Null deviance: 39.687  on 68  degrees of freedom
+Residual deviance: 17.422  on 65  degrees of freedom
+AIC: -198.35
+
+Number of Fisher Scoring iterations: 5</code></pre>
+</div>
+</div>
+<p>The model fits the data reasonably well: zone and orientation reduce the deviance from 39.7 (null model) to 17.4, on 65 residual degrees of freedom.</p>
+</section>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>estimates <span class="ot">&lt;-</span> <span class="fu">cbind</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">estimate =</span> <span class="fu">coef</span>(retreat_glm),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">confint</span>(retreat_glm)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">exp</span>() <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rownames_to_column</span>(<span class="st">"term"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p_value =</span> <span class="fu">summary</span>(retreat_glm)<span class="sc">$</span>coefficients[, <span class="st">"Pr(&gt;|t|)"</span>])</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  estimates,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span> <span class="dv">3</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Term"</span>, <span class="st">"Multiplier"</span>, <span class="st">"2.5%"</span>, <span class="st">"97.5%"</span>, <span class="st">"p-value"</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-estimates" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Gamma GLM estimates, exponentiated to show multiplicative effects on retreat rate, with 95% confidence intervals.
+</figcaption>
+<div aria-describedby="tbl-estimates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Term</th>
+<th style="text-align: right;">Multiplier</th>
+<th style="text-align: right;">2.5%</th>
+<th style="text-align: right;">97.5%</th>
+<th style="text-align: right;">p-value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: right;">0.068</td>
+<td style="text-align: right;">0.056</td>
+<td style="text-align: right;">0.082</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">zoneIsla Vista</td>
+<td style="text-align: right;">2.899</td>
+<td style="text-align: right;">2.121</td>
+<td style="text-align: right;">4.012</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">zoneUCSB–Goleta Beach</td>
+<td style="text-align: right;">3.281</td>
+<td style="text-align: right;">2.390</td>
+<td style="text-align: right;">4.547</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">facing_10</td>
+<td style="text-align: right;">0.996</td>
+<td style="text-align: right;">0.957</td>
+<td style="text-align: right;">1.036</td>
+<td style="text-align: right;">0.829</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><a href="#tbl-estimates" class="quarto-xref">Table&nbsp;1</a> shows the model coefficients on the multiplicative scale. The intercept (0.068 m/year) is the expected retreat rate for a south-facing bluff in the Ellwood–Devereux zone. The zone multipliers compare each zone to Ellwood–Devereux, so a multiplier of 2 would mean bluffs retreat twice as fast. A multiplier of 1 means no difference.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>pred_df <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">zone =</span> <span class="fu">factor</span>(<span class="fu">levels</span>(bluffs_df<span class="sc">$</span>zone), <span class="at">levels =</span> <span class="fu">levels</span>(bluffs_df<span class="sc">$</span>zone)),</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">facing_10 =</span> <span class="dv">0</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>preds <span class="ot">&lt;-</span> <span class="fu">predict</span>(retreat_glm, <span class="at">newdata =</span> pred_df, <span class="at">type =</span> <span class="st">"link"</span>, <span class="at">se.fit =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>pred_df <span class="ot">&lt;-</span> pred_df <span class="sc">|&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">fit =</span> <span class="fu">exp</span>(preds<span class="sc">$</span>fit),</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">lower =</span> <span class="fu">exp</span>(preds<span class="sc">$</span>fit <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> preds<span class="sc">$</span>se.fit),</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">upper =</span> <span class="fu">exp</span>(preds<span class="sc">$</span>fit <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> preds<span class="sc">$</span>se.fit)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> bluffs_df,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> zone, <span class="at">y =</span> historical),</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span>,</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"gray40"</span></span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> pred_df,</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> zone, <span class="at">y =</span> fit, <span class="at">ymin =</span> lower, <span class="at">ymax =</span> upper),</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">0.8</span>,</span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Predicted bluff retreat rate by zone"</span>,</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Historical retreat rate (m/year)"</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-predictions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-predictions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="iv_bluffs_files/figure-html/fig-predictions-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-predictions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Predicted historical retreat rate by zone for a south-facing bluff, with 95% confidence intervals. Gray points are observed transects.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-predictions" class="quarto-xref">Figure&nbsp;4</a> shows the model’s predicted average retreat rate for each zone, holding orientation at due south. The black points are the predicted averages and the lines are their 95% confidence intervals. The Ellwood–Devereux interval does not overlap with either of the other zones, showing a clear difference between undeveloped bluffs and the rest of the coastline.</p>
+<section id="interpretation" class="level3">
+<h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
+<p>After accounting for orientation, Isla Vista bluffs are estimated to retreat <strong>2.9 times as fast</strong> as undeveloped Ellwood–Devereux bluffs (95% CI: 2.1 to 4.0). This corresponds to a predicted rate of about 0.20 m/year in Isla Vista compared to 0.07 m/year at Ellwood–Devereux, or roughly 13 m versus 4.5 m of bluff lost over 65 years. With a p-value below 0.001, I reject the null hypothesis that Isla Vista and Ellwood–Devereux bluffs retreat at the same rate.</p>
+<p>UCSB–Goleta Beach bluffs retreat even faster, at an estimated <strong>3.3 times</strong> the Ellwood–Devereux rate (95% CI: 2.4 to 4.5, p &lt; 0.001). This is surprising, since the campus is less densely developed than Isla Vista. It suggests that development alone doesn’t explain the pattern: factors like geology, bluff height, or wave focusing around Campus Point may also play a role.</p>
+<p>Orientation had no detectable effect on retreat rate. Each additional 10° that a bluff faces toward the west is associated with a 0.996-fold change in retreat rate (95% CI: 0.96 to 1.04, p = 0.83), which is essentially no change. This may be because orientation is a crude proxy for wave exposure: it doesn’t capture swell windows, nearshore shape, or the presence of a protective beach.</p>
+<p>These p-values should be interpreted with caution. Many neighboring transects share identical historical rates, so the 69 transects are not fully independent observations, and the true uncertainty is likely larger than the model suggests (see Limitations).</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Bluffs along the developed stretches of this coastline, Isla Vista and UCSB, have historically retreated about three times as fast as the undeveloped bluffs at Ellwood and Devereux. For the students who live on Del Playa, that difference adds up: over the roughly 70 years these rates cover, Isla Vista bluffs lost several meters more than bluffs just a few kilometers west. However, the fact that the campus bluffs retreat just as fast as Isla Vista’s, or faster, suggests that development is only part of the story, and that natural differences along the coast matter too.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p><strong>Non-independent observations.</strong> Many neighboring transects share identical historical retreat rates because the rates were assigned from a coarser regional assessment (Hapke &amp; Reid, 2007). Nearby transects also share the same rock, waves, and history. This means my 69 transects contain less independent information than the model assumes, so my standard errors and p-values are likely too small.</p>
+<p><strong>Zone is a rough proxy for development.</strong> I grouped transects by location, not by any direct measure of development. Zones also differ in ways other than development, including geology and bluff height, which are unmeasured confounders in my DAG. The difference between zones may partly reflect those natural differences rather than development itself. Isla Vista is also the smallest zone, with only 13 transects.</p>
+<p><strong>Possible reverse causation.</strong> Development may affect retreat through armoring, but fast retreat may also lead property owners to build armoring in the first place. Because the data are observational, I can describe an association between zone and retreat rate, but I can’t conclude that development <em>causes</em> faster retreat.</p>
+<p><strong>Long-term averages hide extreme events.</strong> The historical rates average retreat over about 70 years. They don’t capture episodic events like El Niño storm seasons or sudden bluff collapses, and averages can hide hotspots, such as a single building sitting right at the edge. These rates also come from historical aerial imagery and surveys, whose availability and resolution vary over time.</p>
+<p><strong>Orientation is a crude measure of wave exposure.</strong> Facing direction doesn’t capture swell windows, nearshore bathymetry, or whether a beach protects the base of the bluff, which may explain why it showed no effect.</p>
+<p><strong>What gets measured.</strong> Retreat in meters per year is not the same as risk to homes or people. My data and framing also come from Western science and don’t include Chumash perspectives on this coastline, or input from the residents, landlords, and long-term community members most affected by bluff retreat.</p>
+<p><strong>The past isn’t the future.</strong> Historical rates describe how these bluffs behaved over the past century. With sea-level rise, future retreat will likely be faster, and the differences between zones may change.</p>
+<p>Future work could use the CoSMoS armoring layer and geologic maps to measure development and geology more directly, use a spatial model to account for correlation between neighboring transects, and include residents’ and Chumash perspectives on how bluff retreat affects this community.</p>
+</section>
+<section id="questions-for-feedback" class="level2">
+<h2 class="anchored" data-anchor-id="questions-for-feedback">Questions for feedback</h2>
+<ol type="1">
+<li><p><strong>Non-independence:</strong> Many neighboring transects share identical historical rates. Should I account for this with a spatial or mixed-effects model, aggregate transects into unique coastal segments, or just acknowledge it as a limitation?</p></li>
+<li><p><strong>Measuring development:</strong> Is zone a reasonable proxy for development, or would a more direct measure (for example, distance to the nearest building or armored vs.&nbsp;unarmored transects) make the analysis stronger?</p></li>
+<li><p><strong>Orientation:</strong> Since orientation had no detectable effect, should I keep it as a control variable, drop it, or look for a better measure of wave exposure?</p></li>
+<li><p><strong>Future projections:</strong> Would it add value to describe the CoSMoS sea-level-rise projections for each zone as context in the conclusion, or does that risk confusing the main analysis?</p></li>
+</ol>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><p>Hapke, C. J., &amp; Reid, D. (2007). <em>National assessment of shoreline change, part 4: Historical coastal cliff retreat along the California coast</em> (Open-File Report 2007-1133). U.S. Geological Survey. <a href="http://pubs.usgs.gov/of/2007/1133/" class="uri">http://pubs.usgs.gov/of/2007/1133/</a></p></li>
+<li><p>Isla Vista Community Services District. (n.d.). <em>Cliff erosion in Isla Vista</em>. <a href="https://islavistacsd.ca.gov/cliff-erosion-in-isla-vista" class="uri">https://islavistacsd.ca.gov/cliff-erosion-in-isla-vista</a></p></li>
+<li><p>Limber, P. W., &amp; Barnard, P. L. (2017). <em>CoSMoS Southern California v3.0 Phase 2 projections of coastal cliff retreat due to 21st century sea-level rise</em> [Data set]. U.S. Geological Survey. <a href="https://doi.org/10.5066/F7T151Q4" class="uri">https://doi.org/10.5066/F7T151Q4</a></p></li>
+<li><p>Limber, P. W., Barnard, P. L., Vitousek, S., &amp; Erikson, L. H. (2018). A model ensemble for projecting multidecadal coastal cliff retreat during the 21st century. <em>Journal of Geophysical Research: Earth Surface</em>, 123(7), 1566–1589. <a href="https://doi.org/10.1029/2017JF004401" class="uri">https://doi.org/10.1029/2017JF004401</a></p></li>
+<li><p>Pawka, S. S. (1983). Island shadows in wave directional spectra. <em>Journal of Geophysical Research: Oceans</em>, 88(C4), 2579–2591.</p></li>
+</ul>
+</section>
 
 </main>
 <!-- /main column -->

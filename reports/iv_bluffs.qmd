@@ -1,4 +1,32 @@
 ---
-title: "Bluff Retreat from Ellwood to Goleta Beach"
+title: "Bluff Retreat from Ellwood to Goleta Beach: Does Development Matter?"
 author: "Kailani Latimer"
+date: last-modified
+format:
+  html:
+    code-fold: true
+    toc: true
+execute:
+  warning: false
+  message: false
 ---
+
+## Introduction
+
+Anyone who has lived on Del Playa Drive knows the view comes with a catch: the bluffs that Isla Vista is built on are slowly falling into the ocean. Coastal bluff erosion is a growing hazard along the Southern California coast, and the stretch from Ellwood to Goleta Beach is especially important to the UCSB community. Isla Vista is one of the most densely populated communities in the region (and the nation), and many of its bluff-top homes are rentals occupied by UCSB students. The Isla Vista Community Services District describes ongoing cliff erosion and its risks to bluff-top properties and the people living in them (Isla Vista Community Services District, n.d.).
+
+Not all of this coastline is the same, though. Isla Vista's bluffs are lined with houses and apartments, while bluffs at Ellwood and Coal Oil Point are mostly undeveloped open space, and the UCSB campus falls somewhere in between. Development can change how bluffs erode: runoff and irrigation from buildings can weaken bluffs from the top, while seawalls and other armoring can slow erosion at the base. Research on Southern California cliffs has shown that retreat rates vary a lot from place to place and are expected to increase with sea-level rise (Limber et al., 2018). What's less clear is whether development is linked to faster or slower retreat along the coastline that UCSB students know best.
+
+In this post, I ask:
+
+> **Do historical bluff retreat rates differ between developed and undeveloped stretches of coastline from Ellwood to Goleta Beach, after accounting for wave exposure?**
+
+The answer matters to the students and residents who live on the bluffs, the landlords and property owners who decide whether to armor, repair, or abandon bluff-top buildings, UCSB, and Santa Barbara County, which regulates coastal development.
+
+```{r}
+#| label: setup
+library(tidyverse)
+library(sf)
+library(geosphere)
+theme_set(theme_bw())
+```

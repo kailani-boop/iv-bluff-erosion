@@ -1,6 +1,6 @@
 # Bluff Retreat from Ellwood to Goleta Beach: Does Development Matter?
 
-Blog post: https://kailani-boop.github.io/iv-bluff-erosion/reports/blog-post.html
+Blog post: https://kailani-boop.github.io/iv-bluff-erosion/reports/iv_bluffs.html
 
 ## Purpose
 

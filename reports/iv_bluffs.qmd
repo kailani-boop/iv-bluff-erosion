@@ -30,3 +30,334 @@ library(sf)
 library(geosphere)
 theme_set(theme_bw())
 ```
+
+
+## Data
+
+### The CoSMoS cliff retreat dataset
+
+I use coastal cliff data from the U.S. Geological Survey's Coastal Storm Modeling System (CoSMoS) for Southern California (Limber & Barnard, 2017). The data are organized by **transect**: cross-shore lines spaced 100 m apart along the coast, each anchored to the 2010 cliff edge. Each transect has a **historical cliff retreat rate** (m/year) and its uncertainty. These rates come from the USGS National Assessment of Shoreline Change, which measured long-term cliff retreat over roughly 70 years by comparing historical and modern cliff-edge positions (Hapke & Reid, 2007).
+
+The dataset also includes projected retreat rates under nine sea-level-rise scenarios. However, those projections come from models that use sea-level rise as an input and were calibrated to the historical rates, so using them to test the effect of sea-level rise would be circular. Instead, I use only the measured historical rates as my response variable.
+
+I cropped the data to the coastline between Ellwood and Goleta Beach, which gives **69** transects.
+
+```{r}
+#| label: load-data
+dir.create("output/cliff_kml", recursive = TRUE, showWarnings = FALSE)
+unzip(kmz_path, exdir = "output/cliff_kml")
+
+# Unzip the KMZ (raw data stay untouched in data/; extracted files go to output/)
+kmz_path <- "data/CoSMoS_v3_Phase2_coastal_cliff_retreat_projections_KMZ/Southern California Cliff Retreat Projections (Do Not Hold the Line).kmz"
+unzip(kmz_path, exdir = "output/cliff_kml")
+
+kml_path <- list.files(
+  "output/cliff_kml",
+  pattern = "\\.kml$",
+  full.names = TRUE,
+  recursive = TRUE
+)[1]
+
+# Crop to Ellwood–Goleta Beach and keep the columns I need
+bluffs <- st_read(kml_path, layer = "2010 cliff edge baseline", quiet = TRUE) |>
+  st_crop(xmin = -119.91, xmax = -119.828, ymin = 34.39, ymax = 34.43) |>
+  select(
+    transect = Transect_I,
+    historical = Historical,
+    uncertainty = Uncertaint,
+    geometry
+  )
+
+nrow(bluffs)
+```
+
+
+### Development zones
+
+To compare developed and undeveloped coastline, I split the transects into three zones by longitude: **Ellwood–Devereux** (mostly undeveloped open space, including Ellwood Mesa and Coal Oil Point Reserve), **Isla Vista** (dense residential development along Del Playa Drive), and **UCSB–Goleta Beach** (the university campus and Goleta Beach Park).
+
+```{r}
+#| label: assign-zones
+
+coords <- st_coordinates(st_centroid(bluffs))
+
+bluffs <- bluffs |>
+  mutate(
+    lon = coords[, 1],
+    lat = coords[, 2],
+    zone = case_when(
+      lon < -119.871 ~ "Ellwood–Devereux",
+      lon < -119.857 ~ "Isla Vista",
+      TRUE ~ "UCSB–Goleta Beach"
+    ),
+    zone = factor(
+      zone,
+      levels = c("Ellwood–Devereux", "Isla Vista", "UCSB–Goleta Beach")
+    )
+  )
+
+count(st_drop_geometry(bluffs), zone)
+```
+
+```{r}
+#| label: fig-map
+#| fig-cap: "Coastal transects from Ellwood to Goleta Beach, colored by zone."
+
+ggplot(bluffs) +
+  geom_sf(aes(color = zone), size = 2) +
+  labs(color = "Zone") +
+  theme(legend.position = "bottom") +
+  labs(
+    title = "Coastal bluff transects from Ellwood to Goleta Beach",
+    color = "Zone"
+  )
+```
+
+The "missing" points are where there are no bluffs. In this case, it's where there's sandy beach, dunes, or a lagoon mouth. 
+
+
+### Wave exposure
+
+Waves are the main driver of erosion at the base of a sea cliff, and how much wave energy a bluff receives depends partly on which direction it faces. In Southern California, offshore islands block deep-ocean swell from certain directions, leaving only a few "windows" of exposure at any given stretch of coast (Pawka, 1983). From years of surfing this coastline, I know it picks up west, northwest, and north swells in winter, and large south swells can reach it in summer. As a rough proxy for differences in wave exposure, I calculate the direction each stretch of bluff faces (in degrees from north) using the bearing between neighboring transects. I include orientation as a control variable, not as a predictor of interest, so I don't assume in advance which direction erodes faster.
+
+```{r}
+#| label: wave-exposure
+
+bluffs_df <- bluffs |>
+  st_drop_geometry() |>
+  arrange(parse_number(as.character(transect))) |>
+  mutate(
+    shore_bearing = bearing(
+      cbind(lag(lon), lag(lat)),
+      cbind(lead(lon), lead(lat))
+    ),
+    facing = (shore_bearing - 90) %% 360
+  ) |>
+  fill(facing, .direction = "downup")
+
+# Sanity check: Isla Vista bluffs should face roughly south (~180°)
+bluffs_df |>
+  group_by(zone) |>
+  summarise(
+    mean_facing = mean(facing),
+    min_facing = min(facing),
+    max_facing = max(facing)
+  )
+```
+
+
+### Historical retreat rates
+
+```{r}
+#| label: fig-retreat-zone
+#| fig-cap: "Historical bluff retreat rates by zone. Each point is one transect; boxes show the median and interquartile range."
+
+ggplot(bluffs_df, aes(x = zone, y = historical)) +
+  geom_boxplot(outlier.shape = NA, fill = "gray90") +
+  geom_jitter(width = 0.15, alpha = 0.6) +
+  labs(
+    x = NULL,
+    y = "Historical retreat rate (m/year)",
+    title = "Historical bluff retreat rates by zone"
+  )
+```
+
+Historical retreat rates differ noticeably by zone. Bluffs in the mostly undeveloped Ellwood–Devereux zone retreat the slowest, mostly between about 0.03 and 0.11 m/year, while Isla Vista bluffs retreat about 0.2 m/year on average. Surprisingly, the UCSB–Goleta Beach zone has the highest median rate and the two fastest-retreating transects (over 0.4 m/year), even though it is less densely developed than Isla Vista. Many transects share identical values (for example, the stacks of points near 0.034, 0.108, and 0.222 m/year), because the historical rates were assigned from a coarser regional assessment rather than measured at each transect individually.
+
+
+
+## Causal relationships
+
+```{mermaid}
+%%| label: fig-dag
+%%| fig-cap: "Hypothesized causal relationships between bluff-top development and bluff retreat rate."
+flowchart LR
+  G["Geology & bluff height"] --> D[Development]
+  G --> R[Bluff retreat rate]
+  D --> RO["Runoff & irrigation"]
+  RO --> R
+  D --> A[Coastal armoring]
+  A --> R
+  O["Orientation / wave exposure"] --> R
+```
+
+- **Development → runoff & irrigation → retreat:** Buildings, roofs, and landscaping add water to the top of the bluff, which weakens it and can cause collapses.
+- **Development → armoring → retreat:** Property owners build seawalls and riprap to protect buildings, which slows erosion at the base of the bluff.
+- **Geology & bluff height → development:** People are more likely to build where the land is flat, high, and appears stable.
+- **Geology & bluff height → retreat:** Weaker or more fractured rock erodes faster, and bluff height affects how much material fails at once.
+- **Orientation / wave exposure → retreat:** Bluffs facing open swell windows receive more wave energy at their base.
+
+Geology and bluff height are **confounders**: they affect both where development happened and how fast bluffs retreat. Runoff and armoring are **mediators**: they are the pathways through which development affects retreat.
+
+My data include bluff retreat rate, development (approximated by zone), and orientation (calculated from transect locations). Geology, bluff height, runoff, and armoring are not in my data. Because geology and bluff height are unmeasured confounders, the difference between zones may partly reflect differences in rock type or bluff height rather than development itself. I intentionally leave armoring out of the model even though CoSMoS includes an armoring layer: it is a mediator, so controlling for it would remove part of the effect of development I'm trying to measure.
+
+
+## Statistical model
+
+### Choosing a model
+
+My response, historical retreat rate (m/year), is continuous and strictly positive, and @fig-retreat-zone shows that it is right-skewed with spread that increases with the mean: the Ellwood–Devereux zone has low rates that are tightly clustered, while the faster-retreating zones are much more spread out. A standard linear regression assumes normally distributed errors with constant variance and could predict negative retreat rates, so it is a poor fit for these data. Instead, I use a **gamma generalized linear model (GLM) with a log link**. The gamma distribution only takes positive values and its variance increases with its mean, matching both features of my data. The log link keeps predicted rates positive and means the coefficients describe *multiplicative* differences, so exponentiated coefficients can be read as "times faster" or "times slower."
+
+### Model notation
+
+$$
+\begin{aligned}
+\text{retreat}_i &\sim \text{Gamma}(\mu_i, \phi) \\
+\log(\mu_i) &= \beta_0 + \beta_1 \, \text{IV}_i + \beta_2 \, \text{UCSB}_i + \beta_3 \, \text{facing}_i
+\end{aligned}
+$$
+where $\text{retreat}_i$ is the historical retreat rate at transect $i$, $\mu_i$ is its expected value, $\phi$ is the gamma shape parameter, $\text{IV}_i$ and $\text{UCSB}_i$ are dummy variables for the Isla Vista and UCSB–Goleta Beach zones (Ellwood–Devereux is the reference), and $\text{facing}_i$ is the bluff's orientation in tens of degrees away from due south (180°). Centering orientation at south means $\beta_0$ is the expected log retreat rate for a south-facing bluff in Ellwood–Devereux.
+
+
+### Hypotheses
+
+My scientific hypothesis is that bluffs in front of dense development retreat at a different rate than undeveloped bluffs, because runoff, irrigation, and armoring change how bluffs erode. @fig-retreat-zone suggests Isla Vista bluffs retreat faster than Ellwood–Devereux bluffs, but this could reflect differences in orientation, so I test it while controlling for orientation:
+
+- $H_0$: $\beta_1 = 0$. After accounting for orientation, Isla Vista bluffs retreat at the same rate as undeveloped Ellwood–Devereux bluffs.
+- $H_A$: $\beta_1 \neq 0$. After accounting for orientation, Isla Vista bluffs retreat at a different rate than Ellwood–Devereux bluffs.
+
+```{r}
+#| label: fit-model
+
+bluffs_df <- bluffs_df |>
+  mutate(facing_10 = (facing - 180) / 10)
+
+retreat_glm <- glm(
+  historical ~ zone + facing_10,
+  family = Gamma(link = "log"),
+  data = bluffs_df
+)
+
+summary(retreat_glm)
+```
+
+The model fits the data reasonably well: zone and orientation reduce the deviance from 39.7 (null model) to 17.4, on 65 residual degrees of freedom.
+
+
+## Results
+
+```{r}
+#| label: tbl-estimates
+#| tbl-cap: "Gamma GLM estimates, exponentiated to show multiplicative effects on retreat rate, with 95% confidence intervals."
+
+estimates <- cbind(
+  estimate = coef(retreat_glm),
+  confint(retreat_glm)
+) |>
+  exp() |>
+  as.data.frame() |>
+  rownames_to_column("term") |>
+  mutate(p_value = summary(retreat_glm)$coefficients[, "Pr(>|t|)"])
+
+knitr::kable(
+  estimates,
+  digits = 3,
+  col.names = c("Term", "Multiplier", "2.5%", "97.5%", "p-value")
+)
+```
+
+@tbl-estimates shows the model coefficients on the multiplicative scale. The intercept (0.068 m/year) is the expected retreat rate for a south-facing bluff in the Ellwood–Devereux zone. The zone multipliers compare each zone to Ellwood–Devereux, so a multiplier of 2 would mean bluffs retreat twice as fast. A multiplier of 1 means no difference.
+
+```{r}
+#| label: fig-predictions
+#| fig-cap: "Predicted historical retreat rate by zone for a south-facing bluff, with 95% confidence intervals. Gray points are observed transects."
+
+pred_df <- tibble(
+  zone = factor(levels(bluffs_df$zone), levels = levels(bluffs_df$zone)),
+  facing_10 = 0
+)
+
+preds <- predict(retreat_glm, newdata = pred_df, type = "link", se.fit = TRUE)
+
+pred_df <- pred_df |>
+  mutate(
+    fit = exp(preds$fit),
+    lower = exp(preds$fit - 1.96 * preds$se.fit),
+    upper = exp(preds$fit + 1.96 * preds$se.fit)
+  )
+
+ggplot() +
+  geom_jitter(
+    data = bluffs_df,
+    aes(x = zone, y = historical),
+    width = 0.15,
+    alpha = 0.3,
+    color = "gray40"
+  ) +
+  geom_pointrange(
+    data = pred_df,
+    aes(x = zone, y = fit, ymin = lower, ymax = upper),
+    size = 0.8,
+    linewidth = 1
+  ) +
+  labs(
+    title = "Predicted bluff retreat rate by zone",
+    x = NULL,
+    y = "Historical retreat rate (m/year)"
+  )
+```
+
+@fig-predictions shows the model's predicted average retreat rate for each zone, holding orientation at due south. The black points are the predicted averages and the lines are their 95% confidence intervals. The Ellwood–Devereux interval does not overlap with either of the other zones, showing a clear difference between undeveloped bluffs and the rest of the coastline.
+
+
+### Interpretation
+
+After accounting for orientation, Isla Vista bluffs are estimated to retreat **2.9 times as fast** as undeveloped Ellwood–Devereux bluffs (95% CI: 2.1 to 4.0). This corresponds to a predicted rate of about 0.20 m/year in Isla Vista compared to 0.07 m/year at Ellwood–Devereux, or roughly 13 m versus 4.5 m of bluff lost over 65 years. With a p-value below 0.001, I reject the null hypothesis that Isla Vista and Ellwood–Devereux bluffs retreat at the same rate.
+
+UCSB–Goleta Beach bluffs retreat even faster, at an estimated **3.3 times** the Ellwood–Devereux rate (95% CI: 2.4 to 4.5, p < 0.001). This is surprising, since the campus is less densely developed than Isla Vista. It suggests that development alone doesn't explain the pattern: factors like geology, bluff height, or wave focusing around Campus Point may also play a role.
+
+Orientation had no detectable effect on retreat rate. Each additional 10° that a bluff faces toward the west is associated with a 0.996-fold change in retreat rate (95% CI: 0.96 to 1.04, p = 0.83), which is essentially no change. This may be because orientation is a crude proxy for wave exposure: it doesn't capture swell windows, nearshore shape, or the presence of a protective beach.
+
+These p-values should be interpreted with caution. Many neighboring transects share identical historical rates, so the 69 transects are not fully independent observations, and the true uncertainty is likely larger than the model suggests (see Limitations).
+
+
+
+## Conclusion
+
+Bluffs along the developed stretches of this coastline, Isla Vista and UCSB, have historically retreated about three times as fast as the undeveloped bluffs at Ellwood and Devereux. For the students who live on Del Playa, that difference adds up: over the roughly 70 years these rates cover, Isla Vista bluffs lost several meters more than bluffs just a few kilometers west. However, the fact that the campus bluffs retreat just as fast as Isla Vista's, or faster, suggests that development is only part of the story, and that natural differences along the coast matter too.
+
+
+
+## Limitations
+
+**Non-independent observations.** Many neighboring transects share identical historical retreat rates because the rates were assigned from a coarser regional assessment (Hapke & Reid, 2007). Nearby transects also share the same rock, waves, and history. This means my 69 transects contain less independent information than the model assumes, so my standard errors and p-values are likely too small.
+
+**Zone is a rough proxy for development.** I grouped transects by location, not by any direct measure of development. Zones also differ in ways other than development, including geology and bluff height, which are unmeasured confounders in my DAG. The difference between zones may partly reflect those natural differences rather than development itself. Isla Vista is also the smallest zone, with only 13 transects.
+
+**Possible reverse causation.** Development may affect retreat through armoring, but fast retreat may also lead property owners to build armoring in the first place. Because the data are observational, I can describe an association between zone and retreat rate, but I can't conclude that development *causes* faster retreat.
+
+**Long-term averages hide extreme events.** The historical rates average retreat over about 70 years. They don't capture episodic events like El Niño storm seasons or sudden bluff collapses, and averages can hide hotspots, such as a single building sitting right at the edge. These rates also come from historical aerial imagery and surveys, whose availability and resolution vary over time.
+
+**Orientation is a crude measure of wave exposure.** Facing direction doesn't capture swell windows, nearshore bathymetry, or whether a beach protects the base of the bluff, which may explain why it showed no effect.
+
+**What gets measured.** Retreat in meters per year is not the same as risk to homes or people. My data and framing also come from Western science and don't include Chumash perspectives on this coastline, or input from the residents, landlords, and long-term community members most affected by bluff retreat.
+
+**The past isn't the future.** Historical rates describe how these bluffs behaved over the past century. With sea-level rise, future retreat will likely be faster, and the differences between zones may change.
+
+Future work could use the CoSMoS armoring layer and geologic maps to measure development and geology more directly, use a spatial model to account for correlation between neighboring transects, and include residents' and Chumash perspectives on how bluff retreat affects this community.
+
+
+
+## Questions for feedback
+
+1. **Non-independence:** Many neighboring transects share identical historical rates. Should I account for this with a spatial or mixed-effects model, aggregate transects into unique coastal segments, or just acknowledge it as a limitation?
+
+2. **Measuring development:** Is zone a reasonable proxy for development, or would a more direct measure (for example, distance to the nearest building or armored vs. unarmored transects) make the analysis stronger?
+
+3. **Orientation:** Since orientation had no detectable effect, should I keep it as a control variable, drop it, or look for a better measure of wave exposure?
+
+4. **Future projections:** Would it add value to describe the CoSMoS sea-level-rise projections for each zone as context in the conclusion, or does that risk confusing the main analysis?
+
+
+
+## References
+
+- Hapke, C. J., & Reid, D. (2007). *National assessment of shoreline change, part 4: Historical coastal cliff retreat along the California coast* (Open-File Report 2007-1133). U.S. Geological Survey. <http://pubs.usgs.gov/of/2007/1133/>
+
+- Isla Vista Community Services District. (n.d.). *Cliff erosion in Isla Vista*. <https://islavistacsd.ca.gov/cliff-erosion-in-isla-vista>
+
+- Limber, P. W., & Barnard, P. L. (2017). *CoSMoS Southern California v3.0 Phase 2 projections of coastal cliff retreat due to 21st century sea-level rise* [Data set]. U.S. Geological Survey. <https://doi.org/10.5066/F7T151Q4>
+
+- Limber, P. W., Barnard, P. L., Vitousek, S., & Erikson, L. H. (2018). A model ensemble for projecting multidecadal coastal cliff retreat during the 21st century. *Journal of Geophysical Research: Earth Surface*, 123(7), 1566–1589. <https://doi.org/10.1029/2017JF004401>
+
+- Pawka, S. S. (1983). Island shadows in wave directional spectra. *Journal of Geophysical Research: Oceans*, 88(C4), 2579–2591.

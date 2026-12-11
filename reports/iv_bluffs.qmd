@@ -217,6 +217,7 @@ My scientific hypothesis is that bluffs in front of dense development retreat at
 
 ```{r}
 #| label: fit-model
+#| results: hide
 
 bluffs_df <- bluffs_df |>
   mutate(facing_10 = (facing - 180) / 10)
@@ -246,7 +247,19 @@ estimates <- cbind(
   exp() |>
   as.data.frame() |>
   rownames_to_column("term") |>
-  mutate(p_value = summary(retreat_glm)$coefficients[, "Pr(>|t|)"])
+  mutate(
+    p_value = format.pval(
+      summary(retreat_glm)$coefficients[, "Pr(>|t|)"],
+      digits = 2,
+      eps = 0.001
+    ),
+    term = c(
+      "Intercept (Ellwood–Devereux, south-facing)",
+      "Isla Vista",
+      "UCSB–Goleta Beach",
+      "Orientation (per 10° toward west)"
+    )
+  )
 
 knitr::kable(
   estimates,
@@ -309,6 +322,23 @@ Orientation had no detectable effect on retreat rate. Each additional 10° that 
 
 These p-values should be interpreted with caution. Many neighboring transects share identical historical rates, so the 69 transects are not fully independent observations, and the true uncertainty is likely larger than the model suggests (see Limitations).
 
+```{r}
+#| label: sensitivity
+
+bluffs_unique <- bluffs_df |>
+  distinct(zone, historical, .keep_all = TRUE)
+
+unique_glm <- glm(
+  historical ~ zone + facing_10,
+  family = Gamma(link = "log"),
+  data = bluffs_unique
+)
+
+nrow(bluffs_unique)
+exp(cbind(estimate = coef(unique_glm), confint.default(unique_glm)))
+```
+
+As a check, I refit the model using only one transect per unique historical rate in each zone (27 transects). Isla Vista bluffs were still estimated to retreat **2.8 times** as fast as Ellwood–Devereux bluffs (95% CI: 1.8 to 4.5), and UCSB–Goleta Beach bluffs 3.5 times as fast (95% CI: 2.2 to 5.6). The estimates barely changed and the intervals stayed well above 1, which suggests the main result is not driven by repeated values. However, this check doesn't account for the fact that neighboring transects share similar rock and wave conditions, so the uncertainty may still be underestimated.
 
 
 ## Conclusion
@@ -334,19 +364,6 @@ Bluffs along the developed stretches of this coastline, Isla Vista and UCSB, hav
 **The past isn't the future.** Historical rates describe how these bluffs behaved over the past century. With sea-level rise, future retreat will likely be faster, and the differences between zones may change.
 
 Future work could use the CoSMoS armoring layer and geologic maps to measure development and geology more directly, use a spatial model to account for correlation between neighboring transects, and include residents' and Chumash perspectives on how bluff retreat affects this community.
-
-
-
-## Questions for feedback
-
-1. **Non-independence:** Many neighboring transects share identical historical rates. Should I account for this with a spatial or mixed-effects model, aggregate transects into unique coastal segments, or just acknowledge it as a limitation?
-
-2. **Measuring development:** Is zone a reasonable proxy for development, or would a more direct measure (for example, distance to the nearest building or armored vs. unarmored transects) make the analysis stronger?
-
-3. **Orientation:** Since orientation had no detectable effect, should I keep it as a control variable, drop it, or look for a better measure of wave exposure?
-
-4. **Future projections:** Would it add value to describe the CoSMoS sea-level-rise projections for each zone as context in the conclusion, or does that risk confusing the main analysis?
-
 
 
 ## References

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Kailani Latimer">
-<meta name="dcterms.date" content="2026-12-11">
+<meta name="dcterms.date" content="2026-12-12">
 
 <title>Bluff Retreat from Ellwood to Goleta Beach: Does Development Matter?</title>
 <style>
@@ -140,6 +140,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#interpretation" id="toc-interpretation" class="nav-link" data-scroll-target="#interpretation">Interpretation</a></li>
   </ul></li>
+  <li><a href="#looking-ahead-projected-retreat-under-sea-level-rise" id="toc-looking-ahead-projected-retreat-under-sea-level-rise" class="nav-link" data-scroll-target="#looking-ahead-projected-retreat-under-sea-level-rise">Looking ahead: projected retreat under sea-level rise</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
@@ -167,7 +168,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 11, 2026</p>
+      <p class="date">December 12, 2026</p>
     </div>
   </div>
   
@@ -227,10 +228,13 @@ window.Quarto = {
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">transect =</span> Transect_I,</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">historical =</span> Historical,</span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">uncertainty =</span> Uncertaint,</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    geometry</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(bluffs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">slr_050 =</span> Retreat__1,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">slr_100 =</span> Retreat__3,</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">slr_200 =</span> Retreat__7,</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    geometry</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(bluffs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 69</code></pre>
@@ -620,6 +624,111 @@ facing_10             0.96320218 0.88227038 1.0515580</code></pre>
 </div>
 <p>As a check, I refit the model using only one transect per unique historical rate in each zone (27 transects). Isla Vista bluffs were still estimated to retreat <strong>2.8 times</strong> as fast as Ellwood–Devereux bluffs (95% CI: 1.8 to 4.5), and UCSB–Goleta Beach bluffs 3.5 times as fast (95% CI: 2.2 to 5.6). The estimates barely changed and the intervals stayed well above 1, which suggests the main result is not driven by repeated values. However, this check doesn’t account for the fact that neighboring transects share similar rock and wave conditions, so the uncertainty may still be underestimated.</p>
 </section>
+</section>
+<section id="looking-ahead-projected-retreat-under-sea-level-rise" class="level2">
+<h2 class="anchored" data-anchor-id="looking-ahead-projected-retreat-under-sea-level-rise">Looking ahead: projected retreat under sea-level rise</h2>
+<p>My analysis uses historical rates, but the CoSMoS dataset also projects how fast these bluffs could retreat as sea level rises. I don’t use these projections in my model, since they come from models that take sea-level rise as an input. Instead, I show them here as context for what the historical differences between zones might mean for the future.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>projections <span class="ot">&lt;-</span> bluffs_df <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(zone, historical, slr_050, slr_100, slr_200) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>zone, <span class="at">names_to =</span> <span class="st">"scenario"</span>, <span class="at">values_to =</span> <span class="st">"retreat"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">scenario =</span> <span class="fu">factor</span>(</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>      scenario,</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>      <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"historical"</span>, <span class="st">"slr_050"</span>, <span class="st">"slr_100"</span>, <span class="st">"slr_200"</span>),</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Historical"</span>, <span class="st">"0.5 m SLR"</span>, <span class="st">"1 m SLR"</span>, <span class="st">"2 m SLR"</span>)</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(zone, scenario) <span class="sc">|&gt;</span></span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_retreat =</span> <span class="fu">mean</span>(retreat), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>  projections,</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> scenario, <span class="at">y =</span> mean_retreat, <span class="at">color =</span> zone, <span class="at">group =</span> zone)</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb17-19"><a href="#cb17-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb17-20"><a href="#cb17-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb17-21"><a href="#cb17-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Historical vs. projected bluff retreat by zone"</span>,</span>
+<span id="cb17-22"><a href="#cb17-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="cn">NULL</span>,</span>
+<span id="cb17-23"><a href="#cb17-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Mean retreat rate (m/year)"</span>,</span>
+<span id="cb17-24"><a href="#cb17-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Zone"</span></span>
+<span id="cb17-25"><a href="#cb17-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb17-26"><a href="#cb17-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-projections" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="iv_bluffs_files/figure-html/fig-projections-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Mean historical and projected bluff retreat rates by zone under 0.5, 1, and 2 m of sea-level rise (CoSMoS ‘Do Not Hold the Line’ scenario, which assumes no new armoring). Projections are model outputs, not observations.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>projections <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> scenario, <span class="at">values_from =</span> mean_retreat) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">2</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Zone"</span>, <span class="st">"Historical"</span>, <span class="st">"0.5 m SLR"</span>, <span class="st">"1 m SLR"</span>, <span class="st">"2 m SLR"</span>)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div id="tbl-projections" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Mean historical and projected retreat rates (m/year) by zone.
+</figcaption>
+<div aria-describedby="tbl-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Zone</th>
+<th style="text-align: right;">Historical</th>
+<th style="text-align: right;">0.5 m SLR</th>
+<th style="text-align: right;">1 m SLR</th>
+<th style="text-align: right;">2 m SLR</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ellwood–Devereux</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Isla Vista</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">UCSB–Goleta Beach</td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">0.53</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Under every scenario, the projected retreat rates keep the same pattern as the historical data: Ellwood-Devereux retreats the slowest, while Isla Vista and UCSB-Goleta Beach retreat faster. With 1 m of sea-level rise, mean retreat in Isla Vista is projected to increase from <strong>0.20</strong> to <strong>0.30</strong> m/year, and with 2 m it reaches <strong>0.44</strong> m/year, more tgan double its historical rate. Every zone is projected to speed up, but the gap between zones grows in absolute terms. Under 2 m of sea-level rise, IV and UCSB-Goleta Beach are projected to retreat about 0.26 to 0.35 m/year faster than Ellwood-Devereux, compared to about 0.13 to 0.15 m/year historically. For the students living on Del Playa, this suggests that the bluffs have already retreated the fastest would also lose the most ground in the future. Mountain-side Del Playa will turn into ocean-side DP.</p>
+<p>These projections should be read with two caveats. First, the CoSMoS models were calibrated to the historical rates, so it isn’t surprising that they preserve the same differences between zones. This figures shows what the models expect, not independent evidence. Second, this “Do Not Hold the Line” scenario assumes no new armoring. Where property owners build seawalls, actual retreat would likely be slower.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>

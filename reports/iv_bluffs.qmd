@@ -64,6 +64,9 @@ bluffs <- st_read(kml_path, layer = "2010 cliff edge baseline", quiet = TRUE) |>
     transect = Transect_I,
     historical = Historical,
     uncertainty = Uncertaint,
+    slr_050 = Retreat__1,
+    slr_100 = Retreat__3,
+    slr_200 = Retreat__7,
     geometry
   )
 
@@ -339,6 +342,59 @@ exp(cbind(estimate = coef(unique_glm), confint.default(unique_glm)))
 ```
 
 As a check, I refit the model using only one transect per unique historical rate in each zone (27 transects). Isla Vista bluffs were still estimated to retreat **2.8 times** as fast as Ellwood–Devereux bluffs (95% CI: 1.8 to 4.5), and UCSB–Goleta Beach bluffs 3.5 times as fast (95% CI: 2.2 to 5.6). The estimates barely changed and the intervals stayed well above 1, which suggests the main result is not driven by repeated values. However, this check doesn't account for the fact that neighboring transects share similar rock and wave conditions, so the uncertainty may still be underestimated.
+
+
+## Looking ahead: projected retreat under sea-level rise
+
+My analysis uses historical rates, but the CoSMoS dataset also projects how fast these bluffs could retreat as sea level rises. I don't use these projections in my model, since they come from models that take sea-level rise as an input. Instead, I show them here as context for what the historical differences between zones might mean for the future. 
+
+```{r}
+#| label: fig-projections
+#| fig-cap: "Mean historical and projected bluff retreat rates by zone under 0.5, 1, and 2 m of sea-level rise (CoSMoS 'Do Not Hold the Line' scenario, which assumes no new armoring). Projections are model outputs, not observations."
+
+projections <- bluffs_df |>
+  select(zone, historical, slr_050, slr_100, slr_200) |>
+  pivot_longer(-zone, names_to = "scenario", values_to = "retreat") |>
+  mutate(
+    scenario = factor(
+      scenario,
+      levels = c("historical", "slr_050", "slr_100", "slr_200"),
+      labels = c("Historical", "0.5 m SLR", "1 m SLR", "2 m SLR")
+    )
+  ) |>
+  group_by(zone, scenario) |>
+  summarise(mean_retreat = mean(retreat), .groups = "drop")
+
+ggplot(
+  projections,
+  aes(x = scenario, y = mean_retreat, color = zone, group = zone)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2.5) +
+  labs(
+    title = "Historical vs. projected bluff retreat by zone",
+    x = NULL,
+    y = "Mean retreat rate (m/year)",
+    color = "Zone"
+  ) +
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| label: tbl-projections
+#| tbl-cap: "Mean historical and projected retreat rates (m/year) by zone."
+
+projections |>
+  pivot_wider(names_from = scenario, values_from = mean_retreat) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c("Zone", "Historical", "0.5 m SLR", "1 m SLR", "2 m SLR")
+  )
+```
+
+Under every scenario, the projected retreat rates keep the same pattern as the historical data: Ellwood-Devereux retreats the slowest, while Isla Vista and UCSB-Goleta Beach retreat faster. With 1 m of sea-level rise, mean retreat in Isla Vista is projected to increase from **0.20** to **0.30** m/year, and with 2 m it reaches **0.44** m/year, more tgan double its historical rate. Every zone is projected to speed up, but the gap between zones grows in absolute terms. Under 2 m of sea-level rise, IV and UCSB-Goleta Beach are projected to retreat about 0.26 to 0.35 m/year faster than Ellwood-Devereux, compared to about 0.13 to 0.15 m/year historically. For the students living on Del Playa, this suggests that the bluffs have already retreated the fastest would also lose the most ground in the future. Mountain-side Del Playa will turn into ocean-side DP.  
+
+These projections should be read with two caveats. First, the CoSMoS models were calibrated to the historical rates, so it isn't surprising that they preserve the same differences between zones. This figures shows what the models expect, not independent evidence. Second, this "Do Not Hold the Line" scenario assumes no new armoring. Where property owners build seawalls, actual retreat would likely be slower. 
 
 
 ## Conclusion

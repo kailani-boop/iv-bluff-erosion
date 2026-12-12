@@ -11,6 +11,8 @@ execute:
   message: false
 ---
 
+![Houses line the edge of the Isla Vista bluffs, with Storke Tower in the background. Photo: Kailani Latimer.](images/bluffs.jpg){fig-alt="Coastal bluffs topped with houses and trees above a beach with breaking waves, with UCSB's Storke Tower in the distance"}
+
 ## Introduction
 
 Anyone who has lived on Del Playa Drive knows the view comes with a catch: the bluffs that Isla Vista is built on are slowly falling into the ocean. Coastal bluff erosion is a growing hazard along the Southern California coast, and the stretch from Ellwood to Goleta Beach is especially important to the UCSB community. Isla Vista is one of the most densely populated communities in the region (and the nation), and many of its bluff-top homes are rentals occupied by UCSB students. The Isla Vista Community Services District describes ongoing cliff erosion and its risks to bluff-top properties and the people living in them (Isla Vista Community Services District, n.d.).
@@ -98,7 +100,8 @@ bluffs <- bluffs |>
     )
   )
 
-count(st_drop_geometry(bluffs), zone)
+count(st_drop_geometry(bluffs), zone) |>
+  knitr::kable(col.names = c("Zone", "Transects"))
 ```
 
 ```{r}
@@ -144,6 +147,10 @@ bluffs_df |>
     mean_facing = mean(facing),
     min_facing = min(facing),
     max_facing = max(facing)
+  ) |>
+  knitr::kable(
+    digits = 0,
+    col.names = c("Zone", "Mean facing (°)", "Min (°)", "Max (°)")
   )
 ```
 
@@ -317,7 +324,7 @@ ggplot() +
 
 ### Interpretation
 
-After accounting for orientation, Isla Vista bluffs are estimated to retreat **2.9 times as fast** as undeveloped Ellwood–Devereux bluffs (95% CI: 2.1 to 4.0). This corresponds to a predicted rate of about 0.20 m/year in Isla Vista compared to 0.07 m/year at Ellwood–Devereux, or roughly 13 m versus 4.5 m of bluff lost over 65 years. With a p-value below 0.001, I reject the null hypothesis that Isla Vista and Ellwood–Devereux bluffs retreat at the same rate.
+After accounting for orientation, Isla Vista bluffs are estimated to retreat **2.9 times as fast** as undeveloped Ellwood–Devereux bluffs (95% CI: 2.1 to 4.0). This corresponds to a predicted rate of about 0.20 m/year in Isla Vista compared to 0.07 m/year at Ellwood–Devereux, or roughly 13 m versus 4.5 m of bluff lost over about 70 years. With a p-value below 0.001, I reject the null hypothesis that Isla Vista and Ellwood–Devereux bluffs retreat at the same rate.
 
 UCSB–Goleta Beach bluffs retreat even faster, at an estimated **3.3 times** the Ellwood–Devereux rate (95% CI: 2.4 to 4.5, p < 0.001). This is surprising, since the campus is less densely developed than Isla Vista. It suggests that development alone doesn't explain the pattern: factors like geology, bluff height, or wave focusing around Campus Point may also play a role.
 
@@ -327,6 +334,7 @@ These p-values should be interpreted with caution. Many neighboring transects sh
 
 ```{r}
 #| label: sensitivity
+#| output: false
 
 bluffs_unique <- bluffs_df |>
   distinct(zone, historical, .keep_all = TRUE)
@@ -392,20 +400,20 @@ projections |>
   )
 ```
 
-Under every scenario, the projected retreat rates keep the same pattern as the historical data: Ellwood-Devereux retreats the slowest, while Isla Vista and UCSB-Goleta Beach retreat faster. With 1 m of sea-level rise, mean retreat in Isla Vista is projected to increase from **0.20** to **0.30** m/year, and with 2 m it reaches **0.44** m/year, more tgan double its historical rate. Every zone is projected to speed up, but the gap between zones grows in absolute terms. Under 2 m of sea-level rise, IV and UCSB-Goleta Beach are projected to retreat about 0.26 to 0.35 m/year faster than Ellwood-Devereux, compared to about 0.13 to 0.15 m/year historically. For the students living on Del Playa, this suggests that the bluffs have already retreated the fastest would also lose the most ground in the future. Mountain-side Del Playa will turn into ocean-side DP.  
+Under every scenario, the projected retreat rates keep the same pattern as the historical data: Ellwood–Devereux retreats the slowest, while Isla Vista and UCSB–Goleta Beach retreat faster. With 1 m of sea-level rise, mean retreat in Isla Vista is projected to increase from **0.20** to **0.30** m/year, and with 2 m it reaches **0.44** m/year, more than double its historical rate. Every zone is projected to speed up, but the gap between zones grows in absolute terms. Under 2 m of sea-level rise, IV and UCSB–Goleta Beach are projected to retreat about 0.26 to 0.35 m/year faster than Ellwood–Devereux, compared to about 0.13 to 0.15 m/year historically. For the students living on Del Playa, this suggests that the bluffs that have already retreated the fastest would also lose the most ground in the future. Houses on the mountain side of Del Playa could one day be the ocean-side ones.  
 
-These projections should be read with two caveats. First, the CoSMoS models were calibrated to the historical rates, so it isn't surprising that they preserve the same differences between zones. This figures shows what the models expect, not independent evidence. Second, this "Do Not Hold the Line" scenario assumes no new armoring. Where property owners build seawalls, actual retreat would likely be slower. 
+These projections should be read with two caveats. First, the CoSMoS models were calibrated to the historical rates, so it isn't surprising that they preserve the same differences between zones. This figure shows what the models expect, not independent evidence. Second, this "Do Not Hold the Line" scenario assumes no new armoring. Where property owners build seawalls, actual retreat would likely be slower. 
 
 
 ## Conclusion
 
 Bluffs along the developed stretches of this coastline, Isla Vista and UCSB, have historically retreated about three times as fast as the undeveloped bluffs at Ellwood and Devereux. For the students who live on Del Playa, that difference adds up: over the roughly 70 years these rates cover, Isla Vista bluffs lost several meters more than bluffs just a few kilometers west. However, the fact that the campus bluffs retreat just as fast as Isla Vista's, or faster, suggests that development is only part of the story, and that natural differences along the coast matter too.
-
+Projections from the CoSMoS models suggest these differences will persist as sea level rises, with the gap between developed and undeveloped bluffs growing in absolute terms.
 
 
 ## Limitations
 
-**Non-independent observations.** Many neighboring transects share identical historical retreat rates because the rates were assigned from a coarser regional assessment (Hapke & Reid, 2007). Nearby transects also share the same rock, waves, and history. This means my 69 transects contain less independent information than the model assumes, so my standard errors and p-values are likely too small.
+**Non-independent observations.** Many neighboring transects share identical historical retreat rates because the rates were assigned from a coarser regional assessment (Hapke & Reid, 2007). Nearby transects also share the same rock, waves, and history. This means my 69 transects contain less independent information than the model assumes, so my standard errors and p-values are likely too small. Refitting the model with only one transect per unique rate gave nearly identical estimates, but it doesn't fully account for spatial correlation.
 
 **Zone is a rough proxy for development.** I grouped transects by location, not by any direct measure of development. Zones also differ in ways other than development, including geology and bluff height, which are unmeasured confounders in my DAG. The difference between zones may partly reflect those natural differences rather than development itself. Isla Vista is also the smallest zone, with only 13 transects.
 

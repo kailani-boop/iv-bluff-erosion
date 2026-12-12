@@ -16,7 +16,9 @@ Coastal bluffs along the UCSB coastline, from Ellwood Mesa through Isla Vista to
 ├── output/              # cleaned data and intermediate files
 ├── R/                   # R scripts with function definitions
 └── reports/
-    └── iv_bluffs.qmd    # blog post source
+    ├── iv_bluffs.qmd    # blog post source
+    └── images/
+        └── bluffs.jpg
 ```
 
 ## Data Access
